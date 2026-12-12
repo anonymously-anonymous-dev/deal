@@ -30,6 +30,14 @@ ratio_to_use = 0.5 # 0.75
 num_boundaries = 2
 
 
+class Analyzer:
+    def __init__(self, target_class: int=0):
+        self.target_class = target_class
+        return
+    # def prepare_pca_boundary()
+    
+
+
 class DEAL(Backdoor_Detection_Defense):
     
     def __init__(self, data: Torch_Dataset, torch_model: Torch_Model_Save_Best, defense_configuration: dict, **kwargs):
@@ -37,6 +45,7 @@ class DEAL(Backdoor_Detection_Defense):
         super().__init__(torch_model, defense_configuration=defense_configuration, **kwargs)
         
         default_defense_configuration = {
+            'target_classes': [0,1,2],
             'ent_strength': 1,
             'num_entangled_states': [100],
             'entangled_layer_numbers': [6],
@@ -70,6 +79,7 @@ class DEAL(Backdoor_Detection_Defense):
         self.data = Limited_Dataset_Poisoned(torch_model.data, size=min(50, torch_model.data.train.__len__()), references_type=defense_configuration['references_type'])
         # self.data = Limited_Dataset(torch_model.data, size=20)
         
+        self.target_classes = defense_configuration['target_classes']
         self.ent_strength = defense_configuration['ent_strength']
         self.number_of_entangled_states = defense_configuration['num_entangled_states']
         self.quantum_epochs = defense_configuration['epochs']
@@ -156,12 +166,12 @@ class DEAL(Backdoor_Detection_Defense):
         self.or_fm = Dependable_Feature_Activations(self.torch_model, layer_numbers=layer_numbers, get_weighted_activations_for_the_last_layer=True)
         self.qu_fm = Dependable_Feature_Activations(self.entangled_model_, layer_numbers=layer_numbers, get_weighted_activations_for_the_last_layer=True)
         
-        self.prepare_pca_and_boundary()
+        self.prepare_pca_and_boundary(victim_class=self.target_class)
         
         return
     
     
-    def prepare_pca_and_boundary(self):
+    def prepare_pca_and_boundary(self, victim_class: int=0):
         
         limited_dataset = self.data
         indices_t = np.where(np.array(limited_dataset.train.targets)==0)[0] #; indices_t = np.random.choice(indices_t, size=1000, replace=False)
@@ -170,13 +180,13 @@ class DEAL(Backdoor_Detection_Defense):
         cldl_nt = torch.utils.data.DataLoader(Client_SubDataset(limited_dataset.train, indices_nt_cl), batch_size=self.torch_model.model_configuration['batch_size'])
         
         nx, ny = get_data_samples_from_loader(cldl_nt, return_numpy=True)
-        adv_nx = self.adv_attack.attack(nx, self.target_class*np.ones_like(ny), epsilon=0.1, iterations=10, targeted=True)
+        adv_nx = self.adv_attack.attack(nx, victim_class*np.ones_like(ny), epsilon=0.1, iterations=10, targeted=True)
         # adv_nx = nx + (adv_nx - nx)*np.random.uniform(0, 0.3, size=nx.shape)/0.01; adv_nx = adv_nx.astype(np.float32)
-        cldl_nt = prepare_dataloader_from_numpy(np.concatenate([nx, adv_nx], axis=0), np.concatenate([ny, self.target_class*np.ones_like(ny)], axis=0), batch_size=self.torch_model.model_configuration['batch_size'])
+        cldl_nt = prepare_dataloader_from_numpy(np.concatenate([nx, adv_nx], axis=0), np.concatenate([ny, victim_class*np.ones_like(ny)], axis=0), batch_size=self.torch_model.model_configuration['batch_size'])
         x, y = get_data_samples_from_loader(cldl, return_numpy=True)
-        adv_x = self.adv_attack.attack(x, self.target_class*np.ones_like(y), epsilon=0.1, iterations=10, targeted=False)
+        adv_x = self.adv_attack.attack(x, victim_class*np.ones_like(y), epsilon=0.1, iterations=10, targeted=False)
         # adv_x = x + (adv_x-x)*np.random.uniform(0, 0.3, size=x.shape)/0.01; adv_x = adv_x.astype(np.float32)
-        cldl = prepare_dataloader_from_numpy(np.concatenate([x, adv_x], axis=0), np.concatenate([y, self.target_class*np.ones_like(y)], axis=0), batch_size=self.torch_model.model_configuration['batch_size'], shuffle=True)
+        cldl = prepare_dataloader_from_numpy(np.concatenate([x, adv_x], axis=0), np.concatenate([y, victim_class*np.ones_like(y)], axis=0), batch_size=self.torch_model.model_configuration['batch_size'], shuffle=True)
         
         xt, yt = get_data_samples_from_loader(cldl, return_numpy=True)
         xnt, ynt = get_data_samples_from_loader(cldl_nt, return_numpy=True)
@@ -247,7 +257,7 @@ class DEAL(Backdoor_Detection_Defense):
         y_second_best = y_out.copy()
         y_second_best[np.arange(len(y_pred)), y_pred] = y_mins
         
-        vulnerable_indices = (labels>0.5) & (y_pred==self.target_class)
+        vulnerable_indices = (labels>0.5) & np.array([y_ in self.target_classes for y_ in y_pred])
         y_out[vulnerable_indices, :] = y_second_best[vulnerable_indices]
         
         return y_out

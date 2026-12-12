@@ -5,17 +5,29 @@ from .experimental_setups.configurations import backdoor_attack_config as backdo
 from .experimental_setups.configurations import defense_config_1 as defense_configurations_config
 
 
-from .experimental_setups import sota_analysis_cifar_resnet, sota_analysis_cifar_convnext, sota_analysis_mnist, sota_analysis_imagenet
+from .experimental_setups import sota_analysis_mnist_dc, sota_analysis_cifar10_resnet_dc, sota_analysis_cifar10_convnext_dc, sota_analysis_cifar100_resnet_dc, \
+    sota_analysis_cifar100_convnext_dc, sota_analysis_imagenet_dc
+from .experimental_setups import sota_analysis_mnist_mr, sota_analysis_cifar10_resnet_mr, sota_analysis_cifar10_convnext_mr, sota_analysis_cifar100_resnet_mr, \
+    sota_analysis_cifar100_convnext_mr, sota_analysis_imagenet_mr
 from .experimental_setups import hyperparameter_pr, hyperparameter_analysis_cifar_convnext, hyperparameter_analysis_cifar_resnet
 
 
 
 # experimental setup
 experimental_setups = [
-    # sota_analysis_mnist,
-    # sota_analysis_cifar_resnet,
-    # sota_analysis_cifar_convnext,
-    sota_analysis_imagenet,
+    # sota_analysis_mnist_dc,
+    sota_analysis_cifar10_resnet_dc,
+    sota_analysis_cifar10_convnext_dc,
+    # sota_analysis_cifar100_resnet_dc,
+    # sota_analysis_cifar100_convnext_dc,
+    # sota_analysis_imagenet_dc,
+    
+    # sota_analysis_mnist_mr,
+    # sota_analysis_cifar10_resnet_mr,
+    # sota_analysis_cifar10_convnext_mr,
+    # sota_analysis_cifar100_resnet_mr,
+    # sota_analysis_cifar100_convnext_mr,
+    # sota_analysis_imagenet_mr,
     
     # hyperparameter_analysis_cifar_convnext,
     # hyperparameter_analysis_cifar_resnet,
@@ -26,12 +38,12 @@ experimental_setups = [
 # Visible GPU
 visible_gpu = '0'
 multiprocessing_shot = False
-shots_at_a_time = 3
+shots_at_a_time = 4
 wait_before_starting_the_next_process_in_secs = 0 # 60
 versioning = True
 
 # General configurationds
-experiment_folder = 'results_snpca_4/'
+experiment_folder = 'results_snpca_3/'
 results_path = '../../__all_results__/_p4_discovering_backdoors/' + experiment_folder
 reconduct_conducted_experiments = False
 count_continued_as_conducted = False

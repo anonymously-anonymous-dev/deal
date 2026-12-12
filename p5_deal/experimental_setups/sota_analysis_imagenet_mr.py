@@ -8,28 +8,26 @@ backdoor_attack_types = [
     
     'simple_backdoor_0',
     
+    # DC
     'simple_backdoor_0.3',
-    # 'invisible_backdoor_0.3',
-    # 'reflection_backdoor_0.3',
-    # 'wanet_backdoor_1.0',
-    # 'horizontal_backdoor_0.3',
-    
+    'invisible_backdoor_0.3',
+    'reflection_backdoor_0.3',
+    'wanet_backdoor_0.3',
+    'horizontal_backdoor_0.3',
+    'wanet_backdoor_1.0',
+    'adap_patch_backdoor_0.3',
+    'adap_blend_backdoor_0.3',
     # 'narcissus_backdoor_0.3',
-    # 'adap_patch_backdoor_0.3',
-    # 'adap_blend_backdoor_0.3',
-    # 'wanet_backdoor_0.3',
     
     # 'reflection_backdoor_1.0',
     # 'wanet_backdoor_10.0',
     # 'horizontal_backdoor_3.0',
     
-    # 'clean_label_backdoor_0.3',
-    
 ]
 
 
 defense_types = [
-    'vanilla',
+    # 'vanilla',
     # 'strip', 
     # 'activation_clustering', 
     # 'spectral_signatures',
@@ -42,7 +40,7 @@ defense_types = [
     # 'februus',
     # 'scale_up',
     
-    # 'deals_imagenet_vit'
+    'deals_imagenet_vit'
     # 'deals_imagenet_vit_generated',
     # 'deals_imagenet_vit_downloaded',
 ]
