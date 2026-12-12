@@ -344,11 +344,10 @@ class Ellipse_Learner:
             label_2 = self.sigmoid(point_y-predicted_y if self.center_lies_below_the_learned_tanged else predicted_y-point_y)
             
             label_correction_condition = (label_2<=0.5) & (label>0.5)
-            # Only apply correction if it affects less than 20% of the points
-            label[label_correction_condition] = label_2[label_correction_condition] #if np.mean(label_correction_condition)<0.2 else label[label_correction_condition]
+            label[label_correction_condition] = label_2[label_correction_condition]
             
-        label[label<=0.5] = 0
-        label[label>0.5] = 1
+        # label[label<=0.5] = 0
+        # label[label>0.5] = 1
         
         return label
     

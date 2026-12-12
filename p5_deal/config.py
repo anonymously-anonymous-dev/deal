@@ -16,8 +16,8 @@ from .experimental_setups import hyperparameter_pr, hyperparameter_analysis_cifa
 # experimental setup
 experimental_setups = [
     # sota_analysis_mnist_dc,
-    sota_analysis_cifar10_resnet_dc,
-    sota_analysis_cifar10_convnext_dc,
+    # sota_analysis_cifar10_resnet_dc,
+    # sota_analysis_cifar10_convnext_dc,
     # sota_analysis_cifar100_resnet_dc,
     # sota_analysis_cifar100_convnext_dc,
     # sota_analysis_imagenet_dc,
@@ -25,7 +25,7 @@ experimental_setups = [
     # sota_analysis_mnist_mr,
     # sota_analysis_cifar10_resnet_mr,
     # sota_analysis_cifar10_convnext_mr,
-    # sota_analysis_cifar100_resnet_mr,
+    sota_analysis_cifar100_resnet_mr,
     # sota_analysis_cifar100_convnext_mr,
     # sota_analysis_imagenet_mr,
     
@@ -38,7 +38,7 @@ experimental_setups = [
 # Visible GPU
 visible_gpu = '0'
 multiprocessing_shot = False
-shots_at_a_time = 4
+shots_at_a_time = 3
 wait_before_starting_the_next_process_in_secs = 0 # 60
 versioning = True
 

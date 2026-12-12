@@ -1,6 +1,7 @@
 # Dataset to perform the analysis on
 dataset_names = [
     'cifar10',
+    
     # 'cifar100',
     # 'tiny_imagenet',
     
@@ -40,8 +41,10 @@ defense_types = [
     # 'feature_re',
     # 'btidbf',
     # 'ban',
+    'februus',
+    'scale_up',
     
-    'deals_cifar_resnet'
+    # 'deals_cifar_resnet'
 ]
 
 

@@ -9,11 +9,11 @@ __deprecated__/
 local_config.py
 .DS_Store
 
-_visualisations/
-act_spaces/
-*.npy
-example_images/
-spurious_alphas_train/
-ImageNetModels/
+# _visualisations/
+# act_spaces/
+# *.npy
+# example_images/
+# spurious_alphas_train/
+# ImageNetModels/
 *.txt
 *.zip

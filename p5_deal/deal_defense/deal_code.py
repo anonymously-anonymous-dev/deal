@@ -45,7 +45,7 @@ class DEAL(Backdoor_Detection_Defense):
         super().__init__(torch_model, defense_configuration=defense_configuration, **kwargs)
         
         default_defense_configuration = {
-            'target_classes': [0,1,2],
+            'target_classes': [0],
             'ent_strength': 1,
             'num_entangled_states': [100],
             'entangled_layer_numbers': [6],
@@ -174,8 +174,8 @@ class DEAL(Backdoor_Detection_Defense):
     def prepare_pca_and_boundary(self, victim_class: int=0):
         
         limited_dataset = self.data
-        indices_t = np.where(np.array(limited_dataset.train.targets)==0)[0] #; indices_t = np.random.choice(indices_t, size=1000, replace=False)
-        indices_nt_cl = np.where(np.array(limited_dataset.train.targets)!=0)[0] #; indices_nt_cl = np.random.choice(indices_nt_cl, size=1000, replace=False)
+        indices_t = np.where(np.array(limited_dataset.train.targets)==self.target_class)[0] #; indices_t = np.random.choice(indices_t, size=1000, replace=False)
+        indices_nt_cl = np.where(np.array(limited_dataset.train.targets)!=self.target_class)[0] #; indices_nt_cl = np.random.choice(indices_nt_cl, size=1000, replace=False)
         cldl = torch.utils.data.DataLoader(Client_SubDataset(limited_dataset.train, indices_t), batch_size=self.torch_model.model_configuration['batch_size'])
         cldl_nt = torch.utils.data.DataLoader(Client_SubDataset(limited_dataset.train, indices_nt_cl), batch_size=self.torch_model.model_configuration['batch_size'])
         
